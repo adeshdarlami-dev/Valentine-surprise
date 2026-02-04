@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine Surprise ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', cursive, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+    }
+    section {
+      width: 100vw;
+      height: 100vh;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+      color: #fff;
+    }
+    section.active { display: flex; }
+
+    h1, h2, p { text-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+    button {
+      padding: 14px 28px;
+      margin: 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .next-btn {
+      background: #fff;
+      color: #ff4b6e;
+    }
+    .yes-btn {
+      background: #ff4b6e;
+      color: #fff;
+    }
+    .no-btn {
+      background: #444;
+      color: #fff;
+      position: absolute;
+    }
+
+    /* Hearts animation */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Curtain effect */
+    .curtain {
+      position: fixed;
+      top: 0;
+      width: 50%;
+      height: 100vh;
+      background: #b11226;
+      z-index: 10;
+      transition: all 1.2s ease;
+    }
+    .curtain.left { left: 0; }
+    .curtain.right { right: 0; }
+    .curtain.open.left { transform: translateX(-100%); }
+    .curtain.open.right { transform: translateX(100%); }
+
+    /* Flower & candle */
+    .celebrate {
+      font-size: 48px;
+      animation: pop 1.5s ease infinite alternate;
+    }
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1: Grand Welcome -->
+  <section id="page1" class="active">
+    <h1>💖 Special Gateway 💖</h1>
+    <h2>Welcome to a little surprise made with love</h2>
+    <button class="next-btn" onclick="goToPage(2)">Enter ❤️</button>
+  </section>
+
+  <!-- Page 2: Slide message -->
+  <section id="page2">
+    <h1>For You, Mayalu 💕</h1>
+    <p style="max-width:700px;font-size:20px;">
+      Mayalu, you are incredibly important in my life because your love, support, and presence bring me joy and strength every day. 
+      Your kindness and understanding make me feel valued and understood, and I cherish the bond we share. 
+      You inspire me to be a better person, and I am grateful for the happiness you bring into my world.
+    </p>
+    <button class="next-btn" onclick="goToPage(3)">Next 💌</button>
+  </section>
+
+  <!-- Page 3: Valentine Question -->
+  <div class="curtain left" id="curtainL"></div>
+  <div class="curtain right" id="curtainR"></div>
+
+  <section id="page3">
+    <h1>Maya 💘</h1>
+    <h2>Will you be my Valentine?</h2>
+    <div>
+      <button class="yes-btn" onclick="sayYes()">Yes ❤️</button>
+      <button class="no-btn" id="noBtn">No 😜</button>
+    </div>
+  </section>
+
+  <!-- Page 4: Celebration -->
+  <section id="page4">
+    <h1>Yayyy!!! 💞</h1>
+    <div class="celebrate">🌺🕯️🌺🕯️🌺</div>
+    <h2>My heart is yours forever ❤️</h2>
+  </section>
+
+  <script>
+    function goToPage(n) {
+      document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+      document.getElementById('page' + n).classList.add('active');
+      if (n === 3) openCurtain();
+    }
+
+    function openCurtain() {
+      document.getElementById('curtainL').classList.add('open');
+      document.getElementById('curtainR').classList.add('open');
+    }
+
+    function sayYes() {
+      goToPage(4);
+      for (let i = 0; i < 30; i++) createHeart();
+    }
+
+    const noBtn = document.getElementById('noBtn');
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 800);
+  </script>
+</body>
+</html>
